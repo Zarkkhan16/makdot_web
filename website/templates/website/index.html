@@ -5,51 +5,374 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MakDot Systems - Build Secure, High-Performance Apps & Web Solutions</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=19">
+    <link rel="stylesheet" href="{% static 'css/premium-layout.css' %}?v=1">
 </head>
 <body>
+    <!-- Ambient Background Layer -->
+    <div class="ambient-bg">
+        <div class="ambient-circle ambient-circle-1"></div>
+        <div class="ambient-circle ambient-circle-2"></div>
+    </div>
+
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="nav-container">
+        <div class="nav-container"> 
             <a href="#" class="logo">
-                <img src="{% static 'images/logo.png' %}" alt="MakDot Systems Logo" class="logo-img" onerror="this.onerror=null; this.src='{% static 'images/logo.svg' %}';">
+                <img src="{% static 'images/logo.svg' %}" alt="MakDot Systems Logo" class="logo-img">
             </a>
             <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
                 <li><a href="#services">Services</a></li>
-                <li><a href="#about">About</a></li>
+                <li><a href="#industries">Industries</a></li>
                 <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#faqs">FAQs</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about">About</a></li>
             </ul>
+            <div class="nav-actions">
+                <button class="nav-portal-btn">Client Portal</button>
+                <a href="#contact" class="btn btn-nav">Let's Talk</a>
+            </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="message message-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
         <div class="hero-content">
-            <h1>Build secure, high-performance mobile and web applications for startups and businesses across all industries—designed to scale, powered by strong frontend and backend systems, and built to earn lasting user trust.</h1>
-            <p class="subtitle">Cross-platform and native mobile app development for Android and iOS, delivering native-level performance, pixel-perfect UI, and enterprise-grade security—built to help startups and businesses scale with confidence.</p>
-            <div class="cta-buttons">
-                <a href="#contact" class="btn btn-primary">Get Started</a>
-                <a href="#contact" class="btn btn-secondary">Contact Us</a>
+            <div class="hero-text">
+                <h1>Build Secure, High-Performance<br>Mobile & Web Applications</h1>
+                <p class="subtitle">We design and develop scalable mobile and web solutions for startups and businesses—combining pixel-perfect UI, robust backend systems, and enterprise-grade security.</p>
+                <div class="trust-indicators">
+                    <div class="trust-item">
+                        <span class="trust-icon">⭐</span>
+                        <span>12+ Apps Launched</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">🔒</span>
+                        <span>Enterprise-Grade Security</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-icon">📱</span>
+                        <span>Android • iOS • Web</span>
+                    </div>
+                </div>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Get a Free Consultation</a>
+                    <a href="#services" class="btn btn-secondary">View Our Services</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-abstract">
+                    <div class="abstract-node"></div>
+                    <div class="abstract-node"></div>
+                    <div class="abstract-node"></div>
+                    <div class="abstract-node"></div>
+                    <div class="abstract-connection"></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Stats Section -->
+    <!-- Credibility / Stats Section -->
     <section class="stats">
         <div class="stats-content">
-            <h2>12+ Apps Launched</h2>
-            <p>Trusted mobile solutions built for scale, performance, and security.</p>
+            <div class="stats-grid-horizontal">
+                <div class="stat-card">
+                    <div class="stat-number">12+</div>
+                    <div class="stat-title">Apps Launched</div>
+                    <div class="stat-description">Trusted solutions delivered globally</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.8%</div>
+                    <div class="stat-title">Uptime</div>
+                    <div class="stat-description">Reliable, production-ready systems</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-title">Store Approval Rate</div>
+                    <div class="stat-description">App Store & Play Store success</div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
-        <div class="section-title">
-            <h2>End-to-End App & Web Development Services</h2>
-            <p>Complete digital solutions covering mobile apps, web platforms, frontend, and backend systems—built for performance, security, and scale.</p>
+    <!-- Services Overview Section -->
+    <section class="services-overview" id="services">
+        <div class="section-header">
+            <h2>App & Web Development Services</h2>
+            <p class="section-subtitle">End-to-end digital solutions—from idea to launch and beyond.</p>
         </div>
+        <div class="services-grid-overview">
+            <!-- FinTech Solutions -->
+            <div class="service-overview-card">
+                <div class="service-overview-icon">🛡️</div>
+                <h3>FinTech Solutions</h3>
+                <p>Secure, compliant financial applications with enterprise-grade security.</p>
+                <a href="#industries" class="service-overview-link">Learn more →</a>
+            </div>
+
+            <!-- Healthcare Applications -->
+            <div class="service-overview-card">
+                <div class="service-overview-icon">🏥</div>
+                <h3>Healthcare Applications</h3>
+                <p>Reliable, compliant healthcare apps for seamless patient care.</p>
+                <a href="#industries" class="service-overview-link">Learn more →</a>
+            </div>
+
+            <!-- E-Commerce & POS -->
+            <div class="service-overview-card">
+                <div class="service-overview-icon">🛒</div>
+                <h3>E-Commerce & POS</h3>
+                <p>Scalable commerce solutions that drive sales and streamline operations.</p>
+                <a href="#industries" class="service-overview-link">Learn more →</a>
+            </div>
+
+            <!-- IoT & BLE -->
+            <div class="service-overview-card">
+                <div class="service-overview-icon">⚙️</div>
+                <h3>IoT & BLE Applications</h3>
+                <p>Smart apps for connected devices with real-time control.</p>
+                <a href="#industries" class="service-overview-link">Learn more →</a>
+            </div>
+
+            <!-- Cloud & Real-Time Sync -->
+            <div class="service-overview-card">
+                <div class="service-overview-icon">☁️</div>
+                <h3>Cloud & Real-Time Sync</h3>
+                <p>High-performance apps powered by scalable cloud systems.</p>
+                <a href="#industries" class="service-overview-link">Learn more →</a>
+            </div>
+
+            <!-- Frontend & Backend -->
+            <div class="service-overview-card">
+                <div class="service-overview-icon">💻</div>
+                <h3>Frontend & Backend Development</h3>
+                <p>Robust, scalable architectures for web and mobile applications.</p>
+                <a href="#industries" class="service-overview-link">Learn more →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Service Sections (Z-Pattern) -->
+    <section class="services-detailed" id="industries">
+        <!-- FinTech Solutions -->
+        <div class="service-detail service-detail-left">
+            <div class="service-detail-content">
+                <h3>FinTech Solutions</h3>
+                <p class="service-detail-desc">Secure, compliant financial applications built with enterprise-grade security and real-time performance.</p>
+                <div class="service-features-grid">
+                    <ul class="service-features-list">
+                        <li>Secure payment processing</li>
+                        <li>Trading platforms</li>
+                        <li>Digital banking apps</li>
+                    </ul>
+                    <ul class="service-features-list">
+                        <li>Crypto wallets</li>
+                        <li>PCI DSS compliance</li>
+                        <li>Real-time transactions</li>
+                    </ul>
+                </div>
+                <a href="#contact-form" class="service-cta-link">Get Started →</a>
+            </div>
+            <div class="service-detail-visual">
+                <div class="service-visual-placeholder">💳</div>
+            </div>
+        </div>
+
+        <!-- Healthcare Applications -->
+        <div class="service-detail service-detail-right">
+            <div class="service-detail-visual">
+                <div class="service-visual-placeholder">🏥</div>
+            </div>
+            <div class="service-detail-content">
+                <h3>Healthcare Applications</h3>
+                <p class="service-detail-desc">Reliable, compliant healthcare apps designed for seamless patient care and HIPAA compliance.</p>
+                <div class="service-features-grid">
+                    <ul class="service-features-list">
+                        <li>Telemedicine platforms</li>
+                        <li>Patient management systems</li>
+                        <li>EHR integration</li>
+                    </ul>
+                    <ul class="service-features-list">
+                        <li>Appointment scheduling</li>
+                        <li>HIPAA compliance</li>
+                        <li>Secure messaging</li>
+                    </ul>
+                </div>
+                <a href="#contact-form" class="service-cta-link">Get Started →</a>
+            </div>
+        </div>
+
+        <!-- E-Commerce & POS Systems -->
+        <div class="service-detail service-detail-left">
+            <div class="service-detail-content">
+                <h3>E-Commerce & POS Systems</h3>
+                <p class="service-detail-desc">Scalable commerce solutions that drive sales and streamline operations with real-time inventory management.</p>
+                <div class="service-features-grid">
+                    <ul class="service-features-list">
+                        <li>E-commerce mobile & web apps</li>
+                        <li>POS systems</li>
+                        <li>Inventory management</li>
+                    </ul>
+                    <ul class="service-features-list">
+                        <li>Payment gateway integration</li>
+                        <li>Order tracking</li>
+                        <li>Customer management</li>
+                    </ul>
+                </div>
+                <a href="#contact-form" class="service-cta-link">Get Started →</a>
+            </div>
+            <div class="service-detail-visual">
+                <div class="service-visual-placeholder">🛒</div>
+            </div>
+        </div>
+
+        <!-- IoT & BLE Device Applications -->
+        <div class="service-detail service-detail-right">
+            <div class="service-detail-visual">
+                <div class="service-visual-placeholder">⚙️</div>
+            </div>
+            <div class="service-detail-content">
+                <h3>IoT & BLE Device Applications</h3>
+                <p class="service-detail-desc">Smart mobile and web apps for connected devices with real-time control and firmware management.</p>
+                <div class="service-features-grid">
+                    <ul class="service-features-list">
+                        <li>BLE device integration</li>
+                        <li>Real-time device sync</li>
+                        <li>Firmware updates</li>
+                    </ul>
+                    <ul class="service-features-list">
+                        <li>Sensor data visualization</li>
+                        <li>Background connectivity</li>
+                        <li>Device management dashboards</li>
+                    </ul>
+                </div>
+                <a href="#contact-form" class="service-cta-link">Get Started →</a>
+            </div>
+        </div>
+
+        <!-- Cloud & Real-Time Sync -->
+        <div class="service-detail service-detail-left">
+            <div class="service-detail-content">
+                <h3>Cloud & Real-Time Sync</h3>
+                <p class="service-detail-desc">High-performance applications powered by scalable cloud and backend systems with real-time synchronization.</p>
+                <div class="service-features-grid">
+                    <ul class="service-features-list">
+                        <li>Firebase Realtime Database</li>
+                        <li>Cloud Firestore</li>
+                        <li>Secure authentication</li>
+                    </ul>
+                    <ul class="service-features-list">
+                        <li>Cloud Functions & APIs</li>
+                        <li>Push notifications</li>
+                        <li>Analytics & monitoring</li>
+                    </ul>
+                </div>
+                <a href="#contact-form" class="service-cta-link">Get Started →</a>
+            </div>
+            <div class="service-detail-visual">
+                <div class="service-visual-placeholder">☁️</div>
+            </div>
+        </div>
+
+        <!-- Frontend & Backend Development -->
+        <div class="service-detail service-detail-right">
+            <div class="service-detail-visual">
+                <div class="service-visual-placeholder">💻</div>
+            </div>
+            <div class="service-detail-content">
+                <h3>Frontend & Backend Development</h3>
+                <p class="service-detail-desc">Robust, scalable architectures for web and mobile applications with modern tech stacks.</p>
+                <div class="service-features-grid">
+                    <ul class="service-features-list">
+                        <li>Modern frontend (Web & Mobile UI)</li>
+                        <li>Backend APIs & microservices</li>
+                        <li>Database design & optimization</li>
+                    </ul>
+                    <ul class="service-features-list">
+                        <li>Authentication & authorization</li>
+                        <li>Third-party integrations</li>
+                        <li>Performance & security optimization</li>
+                    </ul>
+                </div>
+                <a href="#contact-form" class="service-cta-link">Get Started →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX Design Section (Standout) -->
+    <section class="design-section">
+        <div class="design-section-content">
+            <h2>UI/UX Design Excellence</h2>
+            <div class="design-features">
+                <div class="design-feature-card">
+                    <div class="design-feature-icon">🔍</div>
+                    <h4>Research-Driven Design</h4>
+                    <p>User research and data-driven decisions for optimal user experience.</p>
+                </div>
+                <div class="design-feature-card">
+                    <div class="design-feature-icon">✨</div>
+                    <h4>Pixel-Perfect Interfaces</h4>
+                    <p>Meticulously crafted interfaces that combine beauty with functionality.</p>
+                </div>
+                <div class="design-feature-card">
+                    <div class="design-feature-icon">♿</div>
+                    <h4>Accessibility & Usability First</h4>
+                    <p>Inclusive design that works for everyone, meeting WCAG standards.</p>
+                </div>
+            </div>
+            <a href="#contact-form" class="btn btn-primary">View Our Design Process</a>
+        </div>
+    </section>
+
+    <!-- Deployment & Support Section -->
+    <section class="deployment-support">
+        <div class="deployment-support-content">
+            <div class="deployment-column">
+                <h3>App Store & Web Deployment</h3>
+                <div class="deployment-feature">
+                    <div class="deployment-stat">100%</div>
+                    <div class="deployment-label">Approval Rate</div>
+                </div>
+                <ul class="deployment-list">
+                    <li>Apple App Store</li>
+                    <li>Google Play Store</li>
+                    <li>Web Hosting & Domains</li>
+                    <li>Beta Testing (TestFlight)</li>
+                </ul>
+            </div>
+            <div class="support-column">
+                <h3>Maintenance & Support</h3>
+                <div class="deployment-feature">
+                    <div class="deployment-stat">99.8%</div>
+                    <div class="deployment-label">Uptime</div>
+                </div>
+                <ul class="deployment-list">
+                    <li>24/7 Monitoring</li>
+                    <li>Security Patches</li>
+                    <li>Feature Enhancements</li>
+                    <li>Dedicated Technical Support</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Old Services Grid (Hidden) -->
+    <section class="services" id="services-old" style="display: none;">
         <div class="services-grid">
             <!-- FinTech Solutions -->
             <div class="service-card">
@@ -231,31 +554,43 @@
         </div>
         <div class="portfolio-grid">
             <div class="portfolio-item">
-                <div class="portfolio-image"></div>
+                <div class="portfolio-image">
+                    <img src="{% static 'images/fintech-app.jpg' %}" alt="FinTech App" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 107, 107, 0.1))';">
+                </div>
                 <div class="portfolio-content">
                     <h3>FinTech App</h3>
                     <p>Secure payment processing and digital banking solution with PCI DSS compliance.</p>
+                    <a href="#contact" class="portfolio-link">Case Study →</a>
                 </div>
             </div>
             <div class="portfolio-item">
-                <div class="portfolio-image"></div>
+                <div class="portfolio-image">
+                    <img src="{% static 'images/healthcare-platform.jpg' %}" alt="Healthcare Platform" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, rgba(0, 245, 160, 0.2), rgba(0, 245, 160, 0.1))';">
+                </div>
                 <div class="portfolio-content">
                     <h3>Healthcare Platform</h3>
                     <p>HIPAA-compliant telemedicine platform with patient management system.</p>
+                    <a href="#contact" class="portfolio-link">Case Study →</a>
                 </div>
             </div>
             <div class="portfolio-item">
-                <div class="portfolio-image"></div>
+                <div class="portfolio-image">
+                    <img src="{% static 'images/ecommerce-solution.jpg' %}" alt="E-Commerce Solution" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(0, 217, 255, 0.1))';">
+                </div>
                 <div class="portfolio-content">
                     <h3>E-Commerce Solution</h3>
                     <p>Scalable e-commerce platform with POS integration and inventory management.</p>
+                    <a href="#contact" class="portfolio-link">Case Study →</a>
                 </div>
             </div>
             <div class="portfolio-item">
-                <div class="portfolio-image"></div>
+                <div class="portfolio-image">
+                    <img src="{% static 'images/iot-application.jpg' %}" alt="IoT Application" onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(135deg, rgba(150, 206, 180, 0.2), rgba(150, 206, 180, 0.1))';">
+                </div>
                 <div class="portfolio-content">
                     <h3>IoT Application</h3>
                     <p>Real-time BLE device management with cloud synchronization.</p>
+                    <a href="#contact" class="portfolio-link">Case Study →</a>
                 </div>
             </div>
         </div>
@@ -288,12 +623,35 @@
 
     <!-- Contact Section -->
     <section class="contact" id="contact">
-        <div class="section-title">
-            <h2>Ready to build your next product?</h2>
-            <p>Let's turn your idea into a complete digital solution with expert mobile app, web, frontend, and backend development built to scale, perform, and succeed.</p>
-        </div>
         <div class="contact-content">
-            <form class="contact-form" method="post" action="#">
+            <div class="contact-info">
+                <h2>Let's build something great</h2>
+                <p class="contact-intro">Ready to turn your idea into a complete digital solution? We'll guide you through every step of the process.</p>
+                <div class="process-steps">
+                    <div class="process-step-item">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <h4>Intro Call</h4>
+                            <p>We'll discuss your project goals, requirements, and vision to understand your needs.</p>
+                        </div>
+                    </div>
+                    <div class="process-step-item">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <h4>Proposal</h4>
+                            <p>Receive a detailed proposal with timeline, milestones, and transparent pricing.</p>
+                        </div>
+                    </div>
+                    <div class="process-step-item">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <h4>Kickoff</h4>
+                            <p>We begin development with regular updates and collaborative feedback sessions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" method="post" action="{% url 'index' %}">
                 {% csrf_token %}
                 <div class="form-group">
                     <label for="name">Name</label>
@@ -313,31 +671,49 @@
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%;">Get a Quote</button>
             </form>
-            <div class="contact-info">
-                <p class="phone-number">Phone: +1 (555) 123-4567</p>
-                <div class="social-links">
-                    <a href="#" aria-label="LinkedIn">in</a>
-                    <a href="#" aria-label="Twitter">tw</a>
-                    <a href="#" aria-label="GitHub">gh</a>
-                    <a href="#" aria-label="Facebook">fb</a>
-                </div>
-            </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <p class="phone-number">Phone: +1 (555) 123-4567</p>
-            <div class="social-links">
-                <a href="#" aria-label="LinkedIn">in</a>
-                <a href="#" aria-label="Twitter">tw</a>
-                <a href="#" aria-label="GitHub">gh</a>
-                <a href="#" aria-label="Facebook">fb</a>
+            <div class="footer-main">
+                <div class="footer-cta">
+                    <h4>READY TO SCALE<br>YOUR <span class="footer-accent">VISION?</span></h4>
+                    <a href="#contact" class="btn btn-footer">Start a Project</a>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <p class="footer-label">Solutions</p>
+                        <ul>
+                            <li><a href="#services">Mobile Platforms</a></li>
+                            <li><a href="#services">Enterprise Web</a></li>
+                            <li><a href="#services">FinTech Secure</a></li>
+                            <li><a href="#services">IoT Ecosystems</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <p class="footer-label">Company</p>
+                        <ul>
+                            <li><a href="#about">About M-Systems</a></li>
+                            <li><a href="#approach">Methodology</a></li>
+                            <li><a href="#privacy">Privacy</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 MakDot Systems. All rights reserved.</p>
+            <div class="footer-bottom">
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">M</div>
+                    <span>© 2025 MAKDOT SYSTEMS</span>
+                </div>
+                <div class="footer-social">
+                    <a href="#">Twitter / X</a>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">GitHub</a>
+                </div>
+            </div>
         </div>
     </footer>
 
@@ -354,6 +730,16 @@
                     });
                 }
             });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
         });
     </script>
 </body>
